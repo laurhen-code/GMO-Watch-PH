@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GMO Watch PH</title>
+<style>/*CSS*/</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+ <a class="brand" href="#home"><span class="dot"></span>GMO Watch <b>PH</b></a>
+ <nav aria-label="Main"><a href="#home">Home</a><a href="#map">Map</a><a href="#database">GMO Database</a><a href="#learn">Educational Resources</a><a href="#about">About</a></nav>
+</header>
+<main id="main">
+
+<section id="home">
+ <div class="hero">
+  <div>
+   <h1>Where GMOs are documented in the Philippines</h1>
+   <p>A map and database of genetically modified crops, products and approvals, with a source behind each record.</p>
+   <p class="actions"><a class="btn" href="#map">Explore the map</a><a class="btn ghost" href="#database">Search the database</a></p>
+  </div>
+  <svg id="heroMap" aria-hidden="true"></svg>
+ </div>
+ <div class="stats" id="stats"></div>
+ <p class="note"><b>Read this first.</b> An approval does not mean a GMO is grown or sold. A product containing corn or soy is not assumed to be GM. Most documented product tests are from 2000–2007 and say nothing about what is on shelves today.</p>
+ <div class="two">
+  <div class="card"><h2>GM corn area by region</h2><p class="muted">Hectares, dry season August 2021 to February 2022. <span data-src="bpi_adopt"></span></p><div id="bars"></div></div>
+  <div class="card"><h2>Approval records by crop</h2><p class="muted">Separate records for direct use and for planting.</p><div id="cropBars"></div>
+  <h3>By intended use</h3><div id="useBars"></div></div>
+ </div>
+</section>
+
+<section id="map">
+ <h1>Interactive map</h1>
+ <div class="filters">
+  <input id="mq" type="search" placeholder="Search province, town, crop, organisation" aria-label="Search map records">
+  <select id="mcrop" aria-label="Crop"></select><select id="mregion" aria-label="Region"></select><select id="mprov" aria-label="Province"></select><select id="mstatus" aria-label="Status"></select>
+  <button id="mreset" class="btn ghost" type="button">Reset</button>
+ </div>
+ <div class="legend" id="legend"></div>
+ <div class="maprow">
+  <div class="mapbox">
+   <svg id="phmap" role="application" aria-label="Map of the Philippines. Drag to pan, use buttons or scroll to zoom."></svg>
+   <div class="zoom"><button type="button" id="zin" aria-label="Zoom in">+</button><button type="button" id="zout" aria-label="Zoom out">−</button><button type="button" id="zfit" aria-label="Show whole country">⌂</button></div>
+   <div class="scale">GM corn ha by region (2021–22)<i></i><span>0</span><span>138,288</span></div>
+  </div>
+  <aside><div id="detail" class="card" aria-live="polite"></div><div id="mlist" class="card"></div></aside>
+ </div>
+ <p class="muted">Markers sit at approximate town or province centres. They are not farm or store positions. Boundaries: <span data-src="geo"></span></p>
+</section>
+
+<section id="database">
+ <h1>GMO database</h1>
+ <div class="tabs" role="tablist" id="tabs"></div>
+ <div class="filters" id="dfilters"></div>
+ <p class="muted" id="count" aria-live="polite"></p>
+ <div id="results"></div>
+</section>
+
+<section id="learn"></section>
+<section id="about"></section>
+</main>
+<footer>GMO Watch PH · Academic prototype · Records last checked <span id="vd"></span> · Not an official government service</footer>
+<dialog id="dlg"><button type="button" class="x" aria-label="Close">×</button><div id="dlgbody"></div></dialog>
+<script>/*JS*/</script>
+</body></html>
